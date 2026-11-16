@@ -143,10 +143,15 @@
 .contact-copy > p { color: var(--muted-foreground); margin-top: 22px; max-width: 350px; font-size: 13px; }
 .contact-list { display: grid; grid-template-columns: 1fr 1fr; gap: 27px; }
 .contact-item { display: flex; align-items: flex-start; gap: 12px; }
-.contact-item svg { width: 17px; color: var(--taupe); margin-top: 3px; }
+.contact-item svg { width: 17px; flex-shrink: 0; color: var(--taupe); margin-top: 3px; }
 .contact-item strong { display: block; font-weight: 500; font-size: 12px; }
 .contact-item p,.contact-item a { font-size: 11px; color: var(--muted-foreground); overflow-wrap: anywhere; }
 .contact-item a { text-decoration: underline; text-underline-offset: 4px; }
+.contact-item > div { min-width: 0; }
+.contact-item .contact-icon-link { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 28px; }
+.contact-item .contact-icon-link svg { margin-top: 0; }
+.contact-item .contact-directions { display: flex; width: fit-content; margin-top: 12px; font-size: 11px; text-decoration: none; }
+.footer-actions { display: flex; align-items: center; gap: 20px; }
 .site-footer { border-top: 1px solid var(--border); padding: 35px 5%; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 .site-footer .wordmark-main { font-size: 26px; }
 .site-footer p { font-size: 10px; color: var(--muted-foreground); }

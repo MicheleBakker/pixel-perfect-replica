@@ -5,8 +5,8 @@ export const salon = {
   whatsapp: `31${phone.replace(/\s/g, '').slice(1)}`,
   phone,
   email: '',
-  instagram: '',
-  address: '',
+  instagram: 'https://www.instagram.com/perfectskinbymichele/',
+  address: 'Claravisserstraat 33',
   michelePhoto: '',
 };
 
@@ -27,4 +27,8 @@ export function whatsappUrl(number: string, treatment?: string) {
     ? `Hallo Michele! Ik wil graag een afspraak maken voor ${treatment}.`
     : 'Hallo Michele! Ik wil graag een afspraak maken bij Perfect Skin by Michele.';
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+export function directionsUrl(address: string) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
 }

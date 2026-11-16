@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { salon, openingHours, whatsappUrl } from './salon';
+import { salon, openingHours, whatsappUrl, directionsUrl } from './salon';
+
+describe('Salon contact details', () => {
+  it('uses the supplied Instagram account', () => {
+    expect(salon.instagram).toBe('https://www.instagram.com/perfectskinbymichele/');
+  });
+  it('uses only the supplied street and house number as the route destination', () => {
+    expect(salon.address).toBe('Claravisserstraat 33');
+    const url = new URL(directionsUrl(salon.address));
+    expect(url.origin + url.pathname).toBe('https://www.google.com/maps/dir/');
+    expect(url.searchParams.get('api')).toBe('1');
+    expect(url.searchParams.get('destination')).toBe('Claravisserstraat 33');
+  });
+});
 
 describe('WhatsApp appointments', () => {
   it('uses the real salon number from one central phone setting', () => {
