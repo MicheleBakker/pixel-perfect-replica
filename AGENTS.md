@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Site architecture
+- Pre-optimize the salon UI dependencies together and reject outdated optimizer requests; mixed dependency graph versions can load separate React instances and crash hook-based Radix controls.
 - Keep the requested scrolling salon website at the index route with anchor navigation; this preserves the single-page browsing experience.
 - Store salon contacts and hours in `src/lib/salon.ts` and treatment content in `src/lib/treatments.ts`; this makes edits centralized and prevents fabricated fallback details.
 - Share the pure WhatsApp URL helper between every appointment control and tests; missing configuration must open an honest unavailable notice, never a fake destination.

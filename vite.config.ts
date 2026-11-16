@@ -10,6 +10,22 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    optimizeDeps: {
+      // Optimize the initial UI together, before navigation mounts any Radix slots.
+      // Reject stale graph requests instead of mixing two React module identities.
+      include: [
+        '@radix-ui/react-slot',
+        '@radix-ui/react-dialog',
+        '@tanstack/react-query',
+        'lucide-react',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+      ignoreOutdatedRequests: false,
+    },
+  },
   // Node is used only to prerender during an external build, never by the hosted website.
   nitro: {
     preset: 'node-server',
