@@ -14,7 +14,7 @@ npm run dev
 ## Gegevens bijwerken
 
 - `src/lib/salon.ts`: WhatsApp, telefoon, e-mail, Instagram (volledige https-URL), adres, openingstijden en persoonlijke foto.
-- WhatsApp: vul `whatsapp` in met het echte internationale nummer, bijvoorbeeld `31` gevolgd door het mobiele nummer zonder de eerste `0`. De waarde is bewust leeg. Alle afspraakknoppen tonen daarom nu een duidelijke melding, geen nepnummer.
+- Telefoon en WhatsApp: wijzig uitsluitend de centrale `phone`-waarde in `src/lib/salon.ts`. Deze staat op `06 22863731`; de internationale WhatsApp-bestemming `31622863731` wordt automatisch daarvan afgeleid. Alle afspraakknoppen gebruiken dezelfde configuratie en vullen het algemene bericht of de gekozen behandeling in.
 - `src/lib/treatments.ts`: beschrijvingen, prijzen en behandeltijden. Deze laatste twee blijven leeg totdat de echte waarden bekend zijn.
 - `src/assets/`: tijdelijke, gegenereerde sfeerfoto's. Geen echte behandelresultaten en geen portret van Michele. Vervang de bestanden of imports voor eigen foto's. Voor een persoonlijk portret kun je een lokaal bestand in `public/images/` zetten en het pad daarvan als `michelePhoto` invullen. Pas na echte resultaatfoto's ook de bijbehorende sfeerbeeldlabels aan.
 - `src/styles.css`: centrale huisstijl en mobiele vormgeving.
@@ -39,4 +39,4 @@ Geen bestaande externe projecten zijn aangepast of verbonden. Er is nog niets ge
 npm test
 ```
 
-Tests controleren onder andere alle openingstijden, het lege WhatsApp-nummer en de exacte algemene en behandelingsspecifieke berichten. Het voorbeeldnummer in de tests is uitsluitend testdata, geen saloncontact. De navigatie, galerijfilters, vergroting van foto's en ontbrekend-nummermelding zijn op desktop en mobiel gecontroleerd.
+Tests controleren onder andere alle openingstijden, het echte WhatsApp-nummer, de veilige afhandeling van ontbrekende nummers en de exacte algemene en behandelingsspecifieke berichten. Alle afspraakknoppen en de contactlinks zijn op desktop en mobiel gecontroleerd.

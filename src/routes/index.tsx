@@ -45,7 +45,7 @@ function Index() {
   }
   const shown = category === 'Alles' ? treatments : treatments.filter(item => item.name === category);
   const contacts = [
-    { label: 'WhatsApp', value: salon.whatsapp, href: whatsappUrl(salon.whatsapp) || '', icon: MessageCircle },
+    { label: 'WhatsApp', value: salon.phone, href: whatsappUrl(salon.whatsapp) || '', icon: MessageCircle },
     { label: 'Instagram', value: salon.instagram, href: salon.instagram, icon: Instagram },
     { label: 'Telefoon', value: salon.phone, href: salon.phone ? `tel:${salon.phone.replace(/\s/g, '')}` : '', icon: Phone },
     { label: 'E-mail', value: salon.email, href: salon.email ? `mailto:${salon.email}` : '', icon: Mail },

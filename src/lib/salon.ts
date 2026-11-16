@@ -1,7 +1,9 @@
+const phone = '06 22863731';
+
 export const salon = {
   name: 'Perfect Skin by Michele',
-  whatsapp: '',
-  phone: '',
+  whatsapp: `31${phone.replace(/\s/g, '').slice(1)}`,
+  phone,
   email: '',
   instagram: '',
   address: '',

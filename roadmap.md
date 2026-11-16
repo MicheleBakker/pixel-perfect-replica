@@ -1,4 +1,5 @@
 # Website
+- [x] Echt WhatsApp-nummer centraal instellen, contactweergave aanpassen en alle afspraakknoppen desktop/mobiel controleren.
 - [x] React-crash door gemengde dependency-cache voorkomen en browser opnieuw controleren.
 - [x] Elegante Nederlandstalige pagina met alle gevraagde secties en mobiele navigatie.
 - [x] Centrale gegevens, WhatsApp-afspraken, galerij en controles.
