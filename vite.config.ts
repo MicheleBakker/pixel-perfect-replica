@@ -10,7 +10,14 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Node is used only to prerender during an external build, never by the hosted website.
+  nitro: {
+    preset: 'node-server',
+    output: { dir: '.output', publicDir: '.output/public', serverDir: '.output/server' },
+  },
   tanstackStart: {
+    pages: [{ path: '/' }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },

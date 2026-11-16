@@ -1,0 +1,28 @@
+export const salon = {
+  name: 'Perfect Skin by Michele',
+  whatsapp: '',
+  phone: '',
+  email: '',
+  instagram: '',
+  address: '',
+  michelePhoto: '',
+};
+
+export const openingHours = [
+  { day: 'Maandag', hours: '09:00 – 14:00' },
+  { day: 'Dinsdag', hours: '09:00 – 14:00' },
+  { day: 'Woensdag', hours: '09:00 – 14:00 en 19:00 – 22:00' },
+  { day: 'Donderdag', hours: '09:00 – 14:00' },
+  { day: 'Vrijdag', hours: '09:00 – 14:00' },
+  { day: 'Zaterdag', hours: 'Gesloten' },
+  { day: 'Zondag', hours: 'Gesloten' },
+];
+
+export function whatsappUrl(number: string, treatment?: string) {
+  const digits = number.replace(/[\s()+-]/g, '');
+  if (!/^[1-9]\d{7,14}$/.test(digits)) return null;
+  const message = treatment
+    ? `Hallo Michele! Ik wil graag een afspraak maken voor ${treatment}.`
+    : 'Hallo Michele! Ik wil graag een afspraak maken bij Perfect Skin by Michele.';
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}

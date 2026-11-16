@@ -9,6 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        salon: 'salon-button',
+        'salon-outline': 'salon-button salon-button-outline',
+        'salon-light': 'salon-button salon-button-light',
+        'salon-link': 'salon-text-button',
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
