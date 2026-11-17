@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { salon, openingHours, whatsappUrl, directionsUrl } from './salon';
+import { salon, openingHours, whatsappUrl, directionsUrl, appointmentUrl } from './salon';
 
 describe('Salon contact details', () => {
   it('uses the supplied Instagram account', () => {
@@ -14,7 +14,7 @@ describe('Salon contact details', () => {
   });
 });
 
-describe('WhatsApp appointments', () => {
+describe('WhatsApp contact link', () => {
   it('uses the real salon number from one central phone setting', () => {
     expect(salon.phone).toBe('06 22863731');
     expect(salon.whatsapp).toBe('31622863731');
@@ -33,6 +33,16 @@ describe('WhatsApp appointments', () => {
     expect(url.searchParams.get('text')).toBe(`Hallo Michele! Ik wil graag een afspraak maken voor ${treatment}.`);
   });
   it('rejects invalid phone placeholders', () => { expect(whatsappUrl('316XXXXXXXX')).toBeNull(); });
+});
+describe('Online booking page', () => {
+  it('sends every appointment button to the supplied Salonized page', () => {
+    expect(salon.booking).toBe('https://perfectskinbymichele.salonized.com/widget_bookings/new');
+    expect(appointmentUrl()).toBe('https://perfectskinbymichele.salonized.com/widget_bookings/new');
+  });
+  it('returns no booking link when the page is not configured', () => {
+    expect(appointmentUrl('')).toBeNull();
+    expect(appointmentUrl('   ')).toBeNull();
+  });
 });
 describe('Opening hours', () => {
   it.each(['Maandag', 'Dinsdag', 'Donderdag', 'Vrijdag'])('%s opens 09:00–14:00', day => {

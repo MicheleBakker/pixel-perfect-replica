@@ -8,6 +8,7 @@ export const salon = {
   instagram: 'https://www.instagram.com/perfectskinbymichele/',
   address: 'Claravisserstraat 33',
   michelePhoto: '',
+  booking: 'https://perfectskinbymichele.salonized.com/widget_bookings/new',
 };
 
 export const openingHours = [
@@ -31,4 +32,10 @@ export function whatsappUrl(number: string, treatment?: string) {
 
 export function directionsUrl(address: string) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+}
+
+// Every appointment button goes to this one online booking page; contact links keep using WhatsApp.
+export function appointmentUrl(url: string = salon.booking) {
+  const trimmed = url.trim();
+  return /^https:\/\/[^\s]+$/i.test(trimmed) ? trimmed : null;
 }

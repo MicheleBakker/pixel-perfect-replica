@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatTreatmentPrice, priceListValidFrom, treatmentOfferings } from './treatments';
-import { salon, whatsappUrl } from './salon';
+import { appointmentUrl } from './salon';
 
 describe('Treatment price list', () => {
   it('is valid from 1 February 2026', () => {
@@ -51,9 +51,10 @@ describe('Treatment price list', () => {
     expect(formatTreatmentPrice(cents).replace(/\u00a0/g, ' ')).toBe(formatted);
   });
 
-  it.each(treatmentOfferings)('books $name with the central WhatsApp number and chosen treatment', ({ name }) => {
-    const url = new URL(whatsappUrl(salon.whatsapp, name) || 'https://invalid.example');
-    expect(url.origin + url.pathname).toBe('https://wa.me/31622863731');
-    expect(url.searchParams.get('text')).toBe(`Hallo Michele! Ik wil graag een afspraak maken voor ${name}.`);
+  it('books every treatment through the Salonized page, not WhatsApp', () => {
+    const url = appointmentUrl();
+    expect(treatmentOfferings.length).toBeGreaterThan(0);
+    expect(url).toBe('https://perfectskinbymichele.salonized.com/widget_bookings/new');
+    expect(url?.startsWith('https://wa.me')).toBe(false);
   });
 });

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowDown, ArrowUp, Heart, Sparkles, Leaf, Menu, X, MessageCircle, Clock3, Instagram, Phone, Mail, MapPin, Camera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { salon, openingHours, whatsappUrl, directionsUrl } from '@/lib/salon';
+import { salon, openingHours, whatsappUrl, directionsUrl, appointmentUrl } from '@/lib/salon';
 import { treatments, treatmentOfferings, priceListValidFrom, formatTreatmentPrice } from '@/lib/treatments';
 import hero from '@/assets/beauty-hero.jpg';
 import skincare from '@/assets/skincare.jpg';
@@ -39,7 +39,7 @@ function Index() {
     return () => observer.disconnect();
   }, []);
   function book(treatment?: string) {
-    const url = whatsappUrl(salon.whatsapp, treatment);
+    const url = appointmentUrl();
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
     else setAppointment(treatment || 'algemeen');
   }
@@ -97,12 +97,12 @@ function Index() {
         <div className="gallery-grid">{shown.map(item => <div className="gallery-item" key={item.name}><Button variant="ghost" className="gallery-image-button" onClick={() => setPhoto(item)} aria-label={`Vergroot sfeerbeeld ${item.name}`}><img src={item.image} alt={`Tijdelijk sfeerbeeld ${item.name}`} className={item.imageClass} width={1024} height={1024} loading="lazy" /></Button><p>{item.name}<span>Sfeerbeeld</span></p></div>)}</div>
         <p className="photo-disclaimer">Tijdelijke sfeerbeelden ter inspiratie. Echte foto's van de salon en behandelresultaten volgen.</p>
       </div></section>
-      <section className="appointment-band"><div className="eyebrow">Je verdient een moment voor jezelf</div><h2>Jouw volgende beauty-moment</h2><p>Een vraag over een behandeling of klaar voor een afspraak?<br />Stuur een berichtje. Ik denk graag met je mee.</p><Button variant="salon-light" onClick={() => book()}>🤎 Maak een afspraak <ArrowRight /></Button>{!salon.whatsapp && <p className="unconfigured">WhatsApp-nummer nog in te vullen — afspraken zijn nog niet beschikbaar.</p>}</section>
+      <section className="appointment-band"><div className="eyebrow">Je verdient een moment voor jezelf</div><h2>Jouw volgende beauty-moment</h2><p>Een vraag over een behandeling of klaar voor een afspraak?<br />Stuur een berichtje. Ik denk graag met je mee.</p><Button variant="salon-light" onClick={() => book()}>🤎 Maak een afspraak <ArrowRight /></Button>{!appointmentUrl() && <p className="unconfigured">De online boekingspagina is nog niet ingevuld — afspraken zijn nog niet beschikbaar.</p>}</section>
       <section id="contact" className="section-space"><div className="section-inner contact-grid"><div className="contact-copy"><div className="eyebrow">Laten we kennismaken</div><h2>Neem contact op</h2><p>Je bent van harte welkom bij Perfect Skin by Michele. Neem gerust contact op voor vragen of een afspraak.</p></div><div className="contact-list">{contacts.map(({label,value,href,icon: Icon}) => <div className="contact-item" key={label}>{label === 'Instagram' && href ? <Button asChild variant="salon-link" className="contact-icon-link"><a href={href} target="_blank" rel="noopener noreferrer" aria-label="Instagram van Perfect Skin by Michele" title="Instagram van Perfect Skin by Michele"><Icon /></a></Button> : <Icon />}<div><strong>{label}</strong>{value && href ? <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener noreferrer' : undefined}>{value}</a> : <p>Nog in te vullen</p>}{label === 'Salonadres' && salon.address && <Button asChild variant="salon-link" className="contact-directions"><a href={directionsUrl(salon.address)} target="_blank" rel="noopener noreferrer">Routebeschrijving <ArrowRight /></a></Button>}</div></div>)}</div></div></section>
     </main>
     <footer className="site-footer"><Wordmark /><p>© {new Date().getFullYear()} Perfect Skin by Michele · Met zorg en persoonlijke aandacht.</p><div className="footer-actions"><Button asChild variant="ghost" size="icon"><a href={salon.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram van Perfect Skin by Michele" title="Instagram van Perfect Skin by Michele"><Instagram /></a></Button><a href="#home" className="footer-top">Terug naar boven <ArrowUp size={14} /></a></div></footer>
-    <Button variant="salon" className="floating-appointment" onClick={() => book()} aria-label="Afspraak aanvragen via WhatsApp" title="Afspraak aanvragen via WhatsApp"><MessageCircle /></Button>
-    <Dialog open={appointment !== null} onOpenChange={open => { if (!open) setAppointment(null); }}><DialogContent><DialogTitle>Even geduld, jouw moment komt eraan</DialogTitle><DialogDescription>Het WhatsApp-nummer van Michele is nog niet ingevuld. Daarom kun je op dit moment nog geen afspraak aanvragen{appointment && appointment !== 'algemeen' ? ` voor ${appointment}` : ''}. Zodra het nummer beschikbaar is, opent deze knop direct een WhatsApp-gesprek.</DialogDescription><Button variant="salon" onClick={() => { setAppointment(null); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>Naar contactgegevens <ArrowRight /></Button></DialogContent></Dialog>
+    <Button variant="salon" className="floating-appointment" onClick={() => book()} aria-label="Afspraak aanvragen" title="Afspraak aanvragen"><MessageCircle /></Button>
+    <Dialog open={appointment !== null} onOpenChange={open => { if (!open) setAppointment(null); }}><DialogContent><DialogTitle>Even geduld, jouw moment komt eraan</DialogTitle><DialogDescription>De online boekingspagina van Michele is nog niet ingevuld. Daarom kun je op dit moment nog geen afspraak aanvragen{appointment && appointment !== 'algemeen' ? ` voor ${appointment}` : ''}. Zodra de boekingspagina beschikbaar is, opent deze knop direct het boekingsformulier.</DialogDescription><Button variant="salon" onClick={() => { setAppointment(null); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>Naar contactgegevens <ArrowRight /></Button></DialogContent></Dialog>
     <Dialog open={photo !== null} onOpenChange={open => { if (!open) setPhoto(null); }}><DialogContent><DialogTitle>{photo?.name}</DialogTitle><DialogDescription>Tijdelijk sfeerbeeld, geen behandelresultaat van Michele.</DialogDescription>{photo && <img src={photo.image} alt={`Vergroot sfeerbeeld ${photo.name}`} width={1024} height={1024} className="w-full rounded" />}</DialogContent></Dialog>
   </>;
 }
