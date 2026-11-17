@@ -29,9 +29,15 @@ npm run dev
 5. Stel eventueel `NODE_VERSION` in op `22`. Er zijn geen API-sleutels of andere omgevingsvariabelen nodig; stel geen Lovable-sandboxvariabelen in.
 6. Publiceer en controleer de homepage, mobiele navigatie en WhatsApp na het invullen van het echte nummer.
 
-`npm run build` voert ook de automatische `postbuild` uit. Die controleert of de homepage is gerenderd en kopieert uitsluitend de statische inhoud van `.output/public` naar `dist`. Upload nooit de `.output/server`-map. Lovable behoudt intern zijn eigen voorbeeldweergave-indeling; de zelfstandige export wordt buiten die omgeving gemaakt. Google Fonts is een gratis, optionele lettertypebron; de pagina heeft lokale systeemlettertype-fallbacks.
+`npm run build` voert ook de automatische `postbuild` uit. Buiten Lovable is Nitro uitgeschakeld: TanStack rendert de homepage tijdens het bouwen via de aanroepbare server-entry naar `.output/public`. De export controleert de homepage en kopieert uitsluitend die statische inhoud naar `dist`, waarbij de tijdelijke serveruitvoer wordt verwijderd. Upload alleen `dist`. Lovable behoudt intern zijn eigen voorbeeldweergave-indeling. Stel op Cloudflare geen `LOVABLE_SANDBOX` of `DEV_SERVER__PROJECT_PATH` in. Google Fonts is een gratis, optionele lettertypebron; de pagina heeft lokale systeemlettertype-fallbacks.
 
-Geen bestaande externe projecten zijn aangepast of verbonden. Er is nog niets gepubliceerd. Een volledige zelfstandige productiebuild buiten Lovable moet voor publicatie nog op de eigen machine of in Cloudflare worden bevestigd.
+Geen bestaande externe projecten zijn aangepast of verbonden. Er is nog niets gepubliceerd. De zelfstandige productiebuild is op 17 november 2026 buiten de Lovable-preview getest met Node 22: de opdracht eindigt met exitcode 0, rendert `/` en maakt `dist/index.html`. De statische website is daarna op desktop en mobiel gecontroleerd. De daadwerkelijke Cloudflare-deploy moet nog in Cloudflare worden bevestigd.
+
+Deze controle gebruikte een geïsoleerde bronkopie en een kopie van de geïnstalleerde afhankelijkheden, zonder Lovable-omgevingsvariabelen. Een volledig nieuwe `npm install` kon hier niet worden bevestigd; de poging liep vast bij het ophalen van pakketten. De geslaagde buildcontrole bevestigt dus de server-entry, prerender en export, niet een verse installatie op Cloudflare.
+
+### Opgeloste buildfout
+
+De eerdere expliciete Nitro `node-server`-instelling startte tijdens prerender een luisterende server en exporteerde `{}`. De prerenderadapter verwachtte een object met `fetch`, waardoor `server.fetch is not a function` ontstond en de opdracht bleef hangen. De externe statische build gebruikt nu rechtstreeks TanStack; de eigen server-entry behoudt zijn foutafhandeling en geeft de getypeerde TanStack-argumenten door. Er wordt geen geforceerde procesafsluiting gebruikt.
 
 ## Controles
 

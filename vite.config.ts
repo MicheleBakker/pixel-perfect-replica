@@ -9,8 +9,18 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Match the managed config's sandbox detection; external Pages builds need no
+// deployment server. Nitro's node-server starts a listener on import and exports
+// {}, but the prerender shim needs a fetch-compatible default export.
+const isLovableSandbox = process.env['LOVABLE_SANDBOX'] === '1' || Boolean(process.env['DEV_SERVER__PROJECT_PATH']);
+
 export default defineConfig({
   vite: {
+    ...(!isLovableSandbox ? {
+      environments: {
+        client: { build: { outDir: '.output/public' } },
+      },
+    } : {}),
     optimizeDeps: {
       // Optimize the initial UI together, before navigation mounts any Radix slots.
       // Reject stale graph requests instead of mixing two React module identities.
@@ -26,11 +36,9 @@ export default defineConfig({
       ignoreOutdatedRequests: false,
     },
   },
-  // Node is used only to prerender during an external build, never by the hosted website.
-  nitro: {
-    preset: 'node-server',
-    output: { dir: '.output', publicDir: '.output/public', serverDir: '.output/server' },
-  },
+  // TanStack's own server entry renders static HTML externally. Keep Lovable's
+  // managed deployment plugin and output contract untouched inside its sandbox.
+  nitro: isLovableSandbox ? {} : false,
   tanstackStart: {
     pages: [{ path: '/' }],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },

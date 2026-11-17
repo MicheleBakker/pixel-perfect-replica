@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 // Lovable needs its own client/server output for previews. External npm builds
 // ship only static files, without any Worker or runtime server.
-if (process.env.LOVABLE_SANDBOX === '1' || process.env.SANDBOX_ID) {
+if (process.env.LOVABLE_SANDBOX === '1' || process.env.DEV_SERVER__PROJECT_PATH) {
   console.log('Lovable preview output preserved. External builds export static files to dist.');
 } else {
   const source = resolve('.output/public');

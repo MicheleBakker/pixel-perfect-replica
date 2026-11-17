@@ -34,4 +34,4 @@ use the editor.
 - Keep the requested scrolling salon website at the index route with anchor navigation; this preserves the single-page browsing experience.
 - Store salon contacts and hours in `src/lib/salon.ts` and treatment content in `src/lib/treatments.ts`; this makes edits centralized and prevents fabricated fallback details.
 - Share the pure WhatsApp URL helper between every appointment control and tests; missing configuration must open an honest unavailable notice, never a fake destination.
-- Prerender the public page using a build-time Node target outside Lovable, then export only `.output/public` into `dist`; preserve Lovable's managed preview output in the sandbox so both static hosting and previews work.
+- Disable Nitro for external static builds and prerender with TanStack's fetch-compatible server entry into `.output/public`, then export only that directory into `dist`; Nitro's listening Node entry cannot satisfy the prerender shim, while sandbox builds must retain Lovable's managed Nitro output.
