@@ -106,6 +106,7 @@
 .treatment-price-row { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: baseline; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .treatment-price-row dt { color: var(--muted-foreground); overflow-wrap: break-word; }
 .treatment-price-row dd { margin: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.treatment-price-row .treatment-price-description { grid-column: 1 / -1; text-align: left; white-space: normal; color: var(--muted-foreground); font-size: 12px; }
 .treatment-card .treatment-price-note { font-size: 12px; margin-bottom: 18px; }
 .treatment-card .salon-text-button { justify-content: space-between; border-top: 1px solid var(--border); padding-top: 14px; width: 100%; margin-top: auto; }
 .photo-disclaimer { font-size: 10px; color: var(--muted-foreground); margin-top: 26px; text-align: center; }

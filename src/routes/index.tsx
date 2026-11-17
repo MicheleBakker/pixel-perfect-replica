@@ -77,7 +77,7 @@ function Index() {
         <div className="treatment-grid">{treatmentOfferings.map(item => <article className="treatment-card" key={item.name}>
           <div className="treatment-image"><img src={item.image} className={item.imageClass} alt={`Sfeerbeeld bij ${item.name}, geen behandelresultaat van Michele`} width={1024} height={1024} loading="lazy" /></div>
           <h3>{item.name}</h3><p>{item.description}</p>
-          <dl className="treatment-prices">{item.prices.map(price => <div className="treatment-price-row" key={price.label}><dt>{price.label}</dt><dd>{formatTreatmentPrice(price.cents)}</dd></div>)}</dl>
+          <dl className="treatment-prices">{item.prices.map(price => <div className="treatment-price-row" key={price.label}><dt>{price.label}</dt><dd>{formatTreatmentPrice(price.cents)}</dd>{price.description && <dd className="treatment-price-description">{price.description}</dd>}</div>)}</dl>
           {item.note && <p className="treatment-price-note">{item.note}</p>}
           <Button variant="salon-link" onClick={() => book(item.name)} aria-label={`Afspraak aanvragen voor ${item.name}`}>Afspraak aanvragen <ArrowRight /></Button>
         </article>)}</div>

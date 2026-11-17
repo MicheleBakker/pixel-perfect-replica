@@ -12,7 +12,7 @@ export const treatments = [
 
 export const priceListValidFrom = '2026-02-01';
 
-export type TreatmentPrice = { label: string; cents: number };
+export type TreatmentPrice = { label: string; cents: number; minutes?: number; includes?: string[]; description?: string };
 export type TreatmentOffering = {
   name: string;
   description: string;
@@ -38,7 +38,10 @@ export const treatmentOfferings: TreatmentOffering[] = treatments.map(item => {
     case 'Wenkbrauw shaping':
       return { ...item, prices: [{ label: 'Wenkbrauwen verven en shapen', cents: 1250 }] };
     case 'Skincare':
-      return { ...item, name: 'Schoonheidsbehandeling', prices: [{ label: 'Schoonheidsbehandeling van 45 minuten, inclusief wenkbrauwen verven', cents: 4500 }] };
+      return { ...item, name: 'Schoonheidsbehandeling', prices: [
+        { label: '45 minuten', minutes: 45, cents: 4500, includes: ['wenkbrauwen verven', 'wenkbrauwen shapen'], description: 'Inclusief wenkbrauwen verven en shapen.' },
+        { label: '60 minuten', minutes: 60, cents: 5500, includes: ['wenkbrauwen verven', 'wenkbrauwen shapen', 'massage van het gezicht en decolleté'], description: 'Inclusief wenkbrauwen verven en shapen en een massage van het gezicht en decolleté.' },
+      ] };
     case 'Cupping':
       return { ...item, prices: [
         { label: 'Benen en billen', cents: 5000 },

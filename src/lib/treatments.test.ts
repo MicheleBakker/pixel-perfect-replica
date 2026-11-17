@@ -17,7 +17,8 @@ describe('Treatment price list', () => {
     ['Cupping', 'Armen los', 3000],
     ['Cupping', 'Buik en zijrolletjes', 3000],
     ['Cupping', 'Rug', 5000],
-    ['Schoonheidsbehandeling', 'Schoonheidsbehandeling van 45 minuten, inclusief wenkbrauwen verven', 4500],
+    ['Schoonheidsbehandeling', '45 minuten', 4500],
+    ['Schoonheidsbehandeling', '60 minuten', 5500],
     ['Massage', 'Massage van 25 minuten', 3000],
     ['Massage', 'Massage van 50 minuten', 5500],
     ['Wenkbrauw shaping', 'Wenkbrauwen verven en shapen', 1250],
@@ -28,6 +29,18 @@ describe('Treatment price list', () => {
 
   it('charges the new-treatment price after 2.5 years', () => {
     expect(treatmentOfferings.find(item => item.name === 'Powderbrows')?.note).toBe('Na 2,5 jaar geldt de prijs van een nieuwe behandeling.');
+  });
+
+  it('offers 45 minutes including eyebrow tinting and shaping', () => {
+    const option = treatmentOfferings.find(item => item.name === 'Schoonheidsbehandeling')?.prices.find(price => price.minutes === 45);
+    expect(option?.cents).toBe(4500);
+    expect(option?.includes).toEqual(['wenkbrauwen verven', 'wenkbrauwen shapen']);
+  });
+
+  it('offers 60 minutes including eyebrows and a face and décolleté massage', () => {
+    const option = treatmentOfferings.find(item => item.name === 'Schoonheidsbehandeling')?.prices.find(price => price.minutes === 60);
+    expect(option?.cents).toBe(5500);
+    expect(option?.includes).toEqual(['wenkbrauwen verven', 'wenkbrauwen shapen', 'massage van het gezicht en decolleté']);
   });
 
   it('includes one free treatment in the six-treatment cupping course', () => {
