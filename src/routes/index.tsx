@@ -4,7 +4,7 @@ import { ArrowRight, ArrowDown, ArrowUp, Heart, Sparkles, Leaf, Menu, X, Message
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { salon, openingHours, whatsappUrl, directionsUrl } from '@/lib/salon';
-import { treatments } from '@/lib/treatments';
+import { treatments, treatmentOfferings, priceListValidFrom, formatTreatmentPrice } from '@/lib/treatments';
 import hero from '@/assets/beauty-hero.jpg';
 import skincare from '@/assets/skincare.jpg';
 
@@ -73,11 +73,12 @@ function Index() {
       </section>
       <div className="values-strip"><span><Heart /> Persoonlijke aandacht</span><span><Sparkles /> Natuurlijke schoonheid</span><span><Leaf /> Een moment voor jezelf</span></div>
       <section id="behandelingen" className="section-space"><div className="section-inner">
-        <div className="section-heading"><div className="eyebrow">Met zorg, speciaal voor jou</div><h2>Onze behandelingen</h2><p>Een frisse blik, een stralende huid. Ontdek wat bij jou past.</p></div>
-        <div className="treatment-grid">{treatments.map(item => <article className="treatment-card" key={item.name}>
+        <div className="section-heading"><div className="eyebrow">Met zorg, speciaal voor jou</div><h2>Onze behandelingen</h2><p>Een frisse blik, een stralende huid. Ontdek wat bij jou past.</p><p>Prijslijst geldig vanaf <time dateTime={priceListValidFrom}>1 februari 2026</time>.</p></div>
+        <div className="treatment-grid">{treatmentOfferings.map(item => <article className="treatment-card" key={item.name}>
           <div className="treatment-image"><img src={item.image} className={item.imageClass} alt={`Sfeerbeeld bij ${item.name}, geen behandelresultaat van Michele`} width={1024} height={1024} loading="lazy" /></div>
           <h3>{item.name}</h3><p>{item.description}</p>
-          <div className="treatment-meta"><span>Prijs: {item.price || 'nog in te vullen'}</span><span>Behandeltijd: {item.duration || 'nog in te vullen'}</span></div>
+          <dl className="treatment-prices">{item.prices.map(price => <div className="treatment-price-row" key={price.label}><dt>{price.label}</dt><dd>{formatTreatmentPrice(price.cents)}</dd></div>)}</dl>
+          {item.note && <p className="treatment-price-note">{item.note}</p>}
           <Button variant="salon-link" onClick={() => book(item.name)} aria-label={`Afspraak aanvragen voor ${item.name}`}>Afspraak aanvragen <ArrowRight /></Button>
         </article>)}</div>
         <p className="photo-disclaimer">De afbeeldingen zijn tijdelijke sfeerbeelden, geen behandelresultaten van Michele.</p>

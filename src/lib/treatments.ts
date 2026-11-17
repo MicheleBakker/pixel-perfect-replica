@@ -9,3 +9,63 @@ export const treatments = [
   { name: 'Skincare', description: 'Persoonlijke huidverzorgende behandelingen voor een frisse en verzorgde uitstraling.', image: skincare, imageClass: '', price: '', duration: '' },
   { name: 'Cupping', description: 'Een behandeling met cups, gericht op ontspanning en verzorging.', image: cupping, imageClass: '', price: '', duration: '' },
 ];
+
+export const priceListValidFrom = '2026-02-01';
+
+export type TreatmentPrice = { label: string; cents: number };
+export type TreatmentOffering = {
+  name: string;
+  description: string;
+  image: string;
+  imageClass: string;
+  prices: TreatmentPrice[];
+  note?: string;
+};
+
+// Keep gallery content independent of the price list so its existing filters and images stay unchanged.
+export const treatmentOfferings: TreatmentOffering[] = treatments.map(item => {
+  switch (item.name) {
+    case 'Powderbrows':
+      return { ...item, prices: [
+        { label: 'Nieuwe behandeling', cents: 32500 },
+        { label: 'Bijwerken na 6 maanden', cents: 5000 },
+        { label: 'Bijwerken na 1 jaar', cents: 10000 },
+        { label: 'Bijwerken na 1,5 jaar', cents: 15000 },
+        { label: 'Bijwerken na 2 jaar', cents: 20000 },
+      ], note: 'Na 2,5 jaar geldt de prijs van een nieuwe behandeling.' };
+    case 'Wimperlifting':
+      return { ...item, prices: [{ label: 'Wimperlifting inclusief verven', cents: 3750 }] };
+    case 'Wenkbrauw shaping':
+      return { ...item, prices: [{ label: 'Wenkbrauwen verven en shapen', cents: 1250 }] };
+    case 'Skincare':
+      return { ...item, name: 'Schoonheidsbehandeling', prices: [{ label: 'Schoonheidsbehandeling van 45 minuten, inclusief wenkbrauwen verven', cents: 4500 }] };
+    case 'Cupping':
+      return { ...item, prices: [
+        { label: 'Benen en billen', cents: 5000 },
+        { label: 'Armen los', cents: 3000 },
+        { label: 'Buik en zijrolletjes', cents: 3000 },
+        { label: 'Rug', cents: 5000 },
+      ], note: 'Kuur van 6 behandelingen, 1 gratis.' };
+    default:
+      return { ...item, prices: [] };
+  }
+});
+
+treatmentOfferings.push({
+  name: 'Massage',
+  description: 'Een moment van ontspanning voor jezelf.',
+  image: cupping,
+  imageClass: '',
+  prices: [
+    { label: 'Massage van 25 minuten', cents: 3000 },
+    { label: 'Massage van 50 minuten', cents: 5500 },
+  ],
+});
+
+export function formatTreatmentPrice(cents: number) {
+  return new Intl.NumberFormat('nl-NL', {
+    style: 'currency', currency: 'EUR',
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+}
