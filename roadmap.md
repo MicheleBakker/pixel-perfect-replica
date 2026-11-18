@@ -1,4 +1,5 @@
 # Website
+- [x] Zwevende knop: kalendericoon + tekst "Maak een afspraak" als pill in donkerbruin, met hoveranimatie; zelfde boekingsbestemming als de bovenste knop, gecontroleerd op desktop/mobiel/320 px (55 tests).
 - [x] Micheles profielfoto lokaal geleverd; productiebuild sluit af en bevat de originele JPEG, zichtbaar op desktop/mobiel met HTTP 200 image/jpeg.
 - [x] Salonlogo als tabbladicoon: vierkant icoon met crèmekleurige achtergrond, Lovable-icoon verwijderd, productiebuild gecontroleerd (53 tests).
 - [x] Alle afspraakknoppen naar de Salonized-boekingspagina; WhatsApp als losse contactlink laten staan en 26 knoppen op desktop en mobiel gecontroleerd (50 tests).

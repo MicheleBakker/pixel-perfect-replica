@@ -157,12 +157,13 @@
 .contact-item .contact-icon-link svg { margin-top: 0; }
 .contact-item .contact-directions { display: flex; width: fit-content; margin-top: 12px; font-size: 11px; text-decoration: none; }
 .footer-actions { display: flex; align-items: center; gap: 20px; }
-.site-footer { border-top: 1px solid var(--border); padding: 35px 5%; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.site-footer { border-top: 1px solid var(--border); padding: 35px 5% 84px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 .site-footer .wordmark-main { font-size: 26px; }
 .site-footer p { font-size: 10px; color: var(--muted-foreground); }
 .footer-top { font-size: 11px; display: flex; gap: 8px; align-items: center; color: var(--foreground); text-decoration: none; }
-.floating-appointment { position: fixed; right: 25px; bottom: 25px; z-index: 25; border-radius: 50%; width: 52px; height: 52px; padding: 0; box-shadow: var(--shadow-elegant); }
-.floating-appointment svg { width: 22px; height: 22px; }
+.floating-appointment { position: fixed; right: 25px; bottom: 25px; z-index: 25; border-radius: 999px; width: auto; height: auto; min-height: 46px; padding: 12px 22px; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; box-shadow: var(--shadow-elegant); transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease; }
+.floating-appointment:hover { transform: translateY(-3px); box-shadow: var(--shadow-elegant), var(--shadow-elegant); }
+.floating-appointment svg { width: 17px; height: 17px; flex-shrink: 0; }
 .reveal { animation: reveal .7s ease both; }
 @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media(min-width: 1500px) { .hero-content { width: 86%; } }
@@ -181,6 +182,6 @@
   .about-grid,.hours-grid,.contact-grid { grid-template-columns: 1fr; gap: 35px; } .about-grid { gap: 40px; } .about h2,.hours-copy h2,.contact-copy h2 { font-size: 43px; } .about-photo-wrap { padding: 0 18px 18px 0; } .about-photo-wrap::before { inset: 18px 0 0 18px; }
   .gallery-tabs { gap: 12px 20px; } .gallery-tabs .salon-text-button { font-size: 11px; } .gallery-grid { grid-template-columns: repeat(2,1fr); gap: 20px 12px; } .gallery-item > p span { float: none; display: block; } .gallery-item > p { font-size: 10px; }
   .appointment-band { padding: 55px 5%; } .appointment-band h2 { font-size: 40px; } .contact-list { gap: 25px 15px; }
-  .site-footer { flex-direction: column; text-align: center; padding: 30px 5% 70px; gap: 20px; } .floating-appointment { right: 17px; bottom: 17px; }
+  .site-footer { flex-direction: column; text-align: center; padding: 30px 5% 74px; gap: 20px; } .floating-appointment { right: 15px; bottom: 15px; padding: 11px 17px; font-size: 11px; gap: 7px; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
