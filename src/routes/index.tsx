@@ -31,6 +31,32 @@ function Index() {
   const [category, setCategory] = useState('Alles');
   const [appointment, setAppointment] = useState<string | null>(null);
   const [photo, setPhoto] = useState<(typeof treatments)[number] | null>(null);
+  const [floatingObscuresContent, setFloatingObscuresContent] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const checkOverlap = () => {
+      const floating = document.querySelector('.floating-appointment');
+      if (!floating) return;
+      const bounds = floating.getBoundingClientRect();
+      const content = document.querySelectorAll('main button, main a, .treatment-price-row, .treatment-price-note, .hero-footnote, .hours-row, .contact-item, .footer-actions');
+      setFloatingObscuresContent(Array.from(content).some(element => {
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.left < bounds.right + 8 && rect.right > bounds.left - 8 && rect.top < bounds.bottom + 8 && rect.bottom > bounds.top - 8;
+      }));
+    };
+    const scheduleCheck = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(checkOverlap);
+    };
+    scheduleCheck();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
@@ -79,16 +105,16 @@ function Index() {
           <h3>{item.name}</h3><p>{item.description}</p>
           <dl className="treatment-prices">{item.prices.map(price => <div className="treatment-price-row" key={price.label}><dt>{price.label}</dt><dd>{formatTreatmentPrice(price.cents)}</dd>{price.description && <dd className="treatment-price-description">{price.description}</dd>}</div>)}</dl>
           {item.note && <p className="treatment-price-note">{item.note}</p>}
-          <Button variant="salon-link" onClick={() => book(item.name)} aria-label={`Afspraak aanvragen voor ${item.name}`}>Afspraak aanvragen <ArrowRight /></Button>
+          <Button variant="salon-outline" className="treatment-appointment" onClick={() => book(item.name)}><CalendarDays /> Maak een afspraak</Button>
         </article>)}</div>
         <p className="photo-disclaimer">De afbeeldingen zijn tijdelijke sfeerbeelden, geen behandelresultaten van Michele.</p>
       </div></section>
       <section id="over-michele" className="about section-space"><div className="section-inner about-grid">
         <div className="about-photo-wrap"><img src={salon.michelePhoto || skincare} className="about-photo" alt={salon.michelePhoto ? 'Michele van Perfect Skin by Michele' : 'Tijdelijk sfeerbeeld van persoonlijke huidverzorging; niet Michele'} width={1024} height={1024} loading="lazy" /><p className="about-caption">{salon.michelePhoto ? 'Michele · Perfect Skin by Michele' : 'Sfeerbeeld · Persoonlijke foto van Michele volgt'}</p></div>
-        <div className="about-copy"><div className="eyebrow">De persoon achter Perfect Skin</div><h2>Ontmoet Michele</h2><p>Bij Perfect Skin by Michele draait alles om persoonlijke aandacht, verzorging en het versterken van jouw natuurlijke schoonheid. Iedere behandeling wordt met zorg en aandacht uitgevoerd.</p><div className="about-signature">Met liefde, Michele</div><Button variant="salon-outline" onClick={() => book()}>Een moment voor jezelf <ArrowRight /></Button><div className="about-note"><Heart size={16} /> Jouw wensen. Jouw schoonheid. Jouw moment.</div></div>
+        <div className="about-copy"><div className="eyebrow">De persoon achter Perfect Skin</div><h2>Ontmoet Michele</h2><p>Bij Perfect Skin by Michele draait alles om persoonlijke aandacht, verzorging en het versterken van jouw natuurlijke schoonheid. Iedere behandeling wordt met zorg en aandacht uitgevoerd.</p><div className="about-signature">Met liefde, Michele</div><Button variant="salon-outline" onClick={() => book()}>Maak een afspraak <ArrowRight /></Button><div className="about-note"><Heart size={16} /> Jouw wensen. Jouw schoonheid. Jouw moment.</div></div>
       </div></section>
       <section id="openingstijden" className="section-space"><div className="section-inner hours-grid">
-        <div className="hours-copy"><div className="eyebrow">Tijd voor jou</div><h2>Van harte welkom</h2><p>Gun jezelf een moment van verzorging en ontspanning. Ik ontvang je graag op een tijdstip dat bij jou past.</p><Button variant="salon-outline" onClick={() => book()}><MessageCircle /> Vraag een afspraak aan</Button></div>
+        <div className="hours-copy"><div className="eyebrow">Tijd voor jou</div><h2>Van harte welkom</h2><p>Gun jezelf een moment van verzorging en ontspanning. Ik ontvang je graag op een tijdstip dat bij jou past.</p><Button variant="salon-outline" onClick={() => book()}><MessageCircle /> Maak een afspraak</Button></div>
         <div><h3 className="mb-5 text-3xl">Openingstijden</h3><dl className="hours-list">{openingHours.map(row => <div className="hours-row" key={row.day}><dt>{row.day}</dt><dd>{row.hours}</dd></div>)}</dl><p className="hours-note"><Clock3 size={14} /> Uitsluitend op afspraak.</p></div>
       </div></section>
       <section id="galerij" className="gallery section-space"><div className="section-inner">
@@ -97,11 +123,11 @@ function Index() {
         <div className="gallery-grid">{shown.map(item => <div className="gallery-item" key={item.name}><Button variant="ghost" className="gallery-image-button" onClick={() => setPhoto(item)} aria-label={`Vergroot sfeerbeeld ${item.name}`}><img src={item.image} alt={`Tijdelijk sfeerbeeld ${item.name}`} className={item.imageClass} width={1024} height={1024} loading="lazy" /></Button><p>{item.name}<span>Sfeerbeeld</span></p></div>)}</div>
         <p className="photo-disclaimer">Tijdelijke sfeerbeelden ter inspiratie. Echte foto's van de salon en behandelresultaten volgen.</p>
       </div></section>
-      <section className="appointment-band"><div className="eyebrow">Je verdient een moment voor jezelf</div><h2>Jouw volgende beauty-moment</h2><p>Een vraag over een behandeling of klaar voor een afspraak?<br />Stuur een berichtje. Ik denk graag met je mee.</p><Button variant="salon-light" onClick={() => book()}>🤎 Maak een afspraak <ArrowRight /></Button>{!appointmentUrl() && <p className="unconfigured">De online boekingspagina is nog niet ingevuld — afspraken zijn nog niet beschikbaar.</p>}</section>
+      <section className="appointment-band"><div className="eyebrow">Je verdient een moment voor jezelf</div><h2>Jouw volgende beauty-moment</h2><p>Een vraag over een behandeling of klaar voor een afspraak?<br />Stuur een berichtje. Ik denk graag met je mee.</p><Button variant="salon-light" onClick={() => book()}>Maak een afspraak <ArrowRight /></Button>{!appointmentUrl() && <p className="unconfigured">De online boekingspagina is nog niet ingevuld — afspraken zijn nog niet beschikbaar.</p>}</section>
       <section id="contact" className="section-space"><div className="section-inner contact-grid"><div className="contact-copy"><div className="eyebrow">Laten we kennismaken</div><h2>Neem contact op</h2><p>Je bent van harte welkom bij Perfect Skin by Michele. Neem gerust contact op voor vragen of een afspraak.</p></div><div className="contact-list">{contacts.map(({label,value,href,icon: Icon}) => <div className="contact-item" key={label}>{label === 'Instagram' && href ? <Button asChild variant="salon-link" className="contact-icon-link"><a href={href} target="_blank" rel="noopener noreferrer" aria-label="Instagram van Perfect Skin by Michele" title="Instagram van Perfect Skin by Michele"><Icon /></a></Button> : <Icon />}<div><strong>{label}</strong>{value && href ? <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener noreferrer' : undefined}>{value}</a> : <p>Nog in te vullen</p>}{label === 'Salonadres' && salon.address && <Button asChild variant="salon-link" className="contact-directions"><a href={directionsUrl(salon.address)} target="_blank" rel="noopener noreferrer">Routebeschrijving <ArrowRight /></a></Button>}</div></div>)}</div></div></section>
     </main>
     <footer className="site-footer"><Wordmark /><p>© {new Date().getFullYear()} Perfect Skin by Michele · Met zorg en persoonlijke aandacht.</p><div className="footer-actions"><Button asChild variant="ghost" size="icon"><a href={salon.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram van Perfect Skin by Michele" title="Instagram van Perfect Skin by Michele"><Instagram /></a></Button><a href="#home" className="footer-top">Terug naar boven <ArrowUp size={14} /></a></div></footer>
-    <Button variant="salon" className="floating-appointment" onClick={() => book()} aria-label="Maak een afspraak" title="Maak een afspraak"><CalendarDays /> Maak een afspraak</Button>
+    <Button variant="salon" className={`floating-appointment${floatingObscuresContent ? ' floating-appointment-clear' : ''}`} onClick={() => book()} aria-label="Maak een afspraak" title="Maak een afspraak"><CalendarDays /> Maak een afspraak</Button>
     <Dialog open={appointment !== null} onOpenChange={open => { if (!open) setAppointment(null); }}><DialogContent><DialogTitle>Even geduld, jouw moment komt eraan</DialogTitle><DialogDescription>De online boekingspagina van Michele is nog niet ingevuld. Daarom kun je op dit moment nog geen afspraak aanvragen{appointment && appointment !== 'algemeen' ? ` voor ${appointment}` : ''}. Zodra de boekingspagina beschikbaar is, opent deze knop direct het boekingsformulier.</DialogDescription><Button variant="salon" onClick={() => { setAppointment(null); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>Naar contactgegevens <ArrowRight /></Button></DialogContent></Dialog>
     <Dialog open={photo !== null} onOpenChange={open => { if (!open) setPhoto(null); }}><DialogContent><DialogTitle>{photo?.name}</DialogTitle><DialogDescription>Tijdelijk sfeerbeeld, geen behandelresultaat van Michele.</DialogDescription>{photo && <img src={photo.image} alt={`Vergroot sfeerbeeld ${photo.name}`} width={1024} height={1024} className="w-full rounded" />}</DialogContent></Dialog>
   </>;

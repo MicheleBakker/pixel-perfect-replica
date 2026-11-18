@@ -36,4 +36,5 @@ use the editor.
 - Keep the profile photo in `public/michele-profiel.jpeg` and reference its root-relative path; Cloudflare Pages cannot serve Lovable's internal asset URLs.
 - Keep priced treatment offerings separate from gallery items and store amounts as integer cents; price updates must not alter gallery content or introduce rounding errors.
 - Share the pure booking URL helper between every appointment control and tests, and the WhatsApp URL helper between contact links and tests; missing configuration must open an honest unavailable notice, never a fake destination.
+- Temporarily hide the fixed appointment control when it intersects prices, contact details or interactive controls; important content must remain readable and clickable while scrolling.
 - Disable Nitro for external static builds and prerender with TanStack's fetch-compatible server entry into `.output/public`, then export only that directory into `dist`; Nitro's listening Node entry cannot satisfy the prerender shim, while sandbox builds must retain Lovable's managed Nitro output.

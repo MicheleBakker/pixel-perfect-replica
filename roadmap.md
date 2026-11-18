@@ -1,4 +1,7 @@
 # Website
+- [x] Alle afspraakknoppen heten "Maak een afspraak" en behouden de centrale Salonized-bestemming; losse WhatsApp-contactlink ongewijzigd.
+- [x] Bestaande behandelingskaarten rustiger ingedeeld, met leesbare prijzen en tijden, uitgelijnde knoppen en compactere foto's; inhoud en categorieën behouden.
+- [x] Volledige website getest op 1280, 1024, 768, 390, 367 en 320 px zonder horizontaal scrollen of paginafouten; zwevende knop wijkt voor belangrijke inhoud. Alle 55 tests slagen. Cloudflare-export sluit af met code 0; dist/index.html, foto en favicon aanwezig en productie-uitvoer op desktop/mobiel getest.
 - [x] Zwevende knop: kalendericoon + tekst "Maak een afspraak" als pill in donkerbruin, met hoveranimatie; zelfde boekingsbestemming als de bovenste knop, gecontroleerd op desktop/mobiel/320 px (55 tests).
 - [x] Micheles profielfoto lokaal geleverd; productiebuild sluit af en bevat de originele JPEG, zichtbaar op desktop/mobiel met HTTP 200 image/jpeg.
 - [x] Salonlogo als tabbladicoon: vierkant icoon met crèmekleurige achtergrond, Lovable-icoon verwijderd, productiebuild gecontroleerd (53 tests).
