@@ -9,6 +9,10 @@ if (process.env.LOVABLE_SANDBOX === '1' || process.env.DEV_SERVER__PROJECT_PATH)
   const source = resolve('.output/public');
   const html = await readFile(resolve(source, 'index.html'), 'utf8');
   if (!html.includes('Perfect Skin')) throw new Error('The salon homepage was not prerendered.');
+  const photo = await readFile(resolve(source, 'michele-profiel.jpeg'));
+  if (photo[0] !== 0xff || photo[1] !== 0xd8 || photo[2] !== 0xff) {
+    throw new Error('The profile photo must be a real JPEG in the static output.');
+  }
   const entries = await readdir(source);
   if (entries.some(name => /worker|wrangler/i.test(name))) throw new Error('Unexpected runtime files in static output.');
   await rm(resolve('dist'), { recursive: true, force: true });

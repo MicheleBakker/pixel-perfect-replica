@@ -5,11 +5,13 @@ import { resolve, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const script = resolve('scripts/export-static.mjs');
+const profilePhoto = readFileSync('public/michele-profiel.jpeg');
 const directories: string[] = [];
 function fixture() {
   const dir = mkdtempSync(join(tmpdir(), 'salon-static-'));
   directories.push(dir);
   mkdirSync(join(dir, '.output/public/assets'), { recursive: true });
+  writeFileSync(join(dir, '.output/public/michele-profiel.jpeg'), profilePhoto);
   mkdirSync(join(dir, 'dist/server'), { recursive: true });
   writeFileSync(join(dir, 'dist/server/server.js'), 'private server build');
   return dir;
@@ -29,6 +31,7 @@ describe('Cloudflare Pages static export', () => {
     run(dir);
     expect(readFileSync(join(dir, 'dist/index.html'), 'utf8')).toBe(html);
     expect(readFileSync(join(dir, 'dist/assets/app.js'), 'utf8')).toBe('public asset');
+    expect(readFileSync(join(dir, 'dist/michele-profiel.jpeg'))).toEqual(profilePhoto);
     expect(existsSync(join(dir, 'dist/server'))).toBe(false);
     expect(existsSync(join(dir, 'dist/.lovable'))).toBe(false);
   });
@@ -43,6 +46,20 @@ describe('Cloudflare Pages static export', () => {
     writeFileSync(join(dir, '.output/public/index.html'), 'Perfect Skin');
     writeFileSync(join(dir, '.output/public/_worker.js'), 'server');
     expect(() => run(dir)).toThrow();
+  });
+  it('rejects a missing profile photo instead of exporting a broken image', () => {
+    const dir = fixture();
+    writeFileSync(join(dir, '.output/public/index.html'), 'Perfect Skin');
+    rmSync(join(dir, '.output/public/michele-profiel.jpeg'));
+    expect(() => run(dir)).toThrow();
+    expect(existsSync(join(dir, 'dist/index.html'))).toBe(false);
+  });
+  it('rejects HTML masquerading as the profile JPEG', () => {
+    const dir = fixture();
+    writeFileSync(join(dir, '.output/public/index.html'), 'Perfect Skin');
+    writeFileSync(join(dir, '.output/public/michele-profiel.jpeg'), '<html>Not an image</html>');
+    expect(() => run(dir)).toThrow();
+    expect(existsSync(join(dir, 'dist/index.html'))).toBe(false);
   });
   it.each([{ LOVABLE_SANDBOX: '1' }, { DEV_SERVER__PROJECT_PATH: '/dev-server' }])(
     'preserves managed preview output with %j', env => {

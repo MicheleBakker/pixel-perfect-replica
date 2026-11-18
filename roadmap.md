@@ -1,4 +1,5 @@
 # Website
+- [x] Micheles profielfoto lokaal geleverd; productiebuild sluit af en bevat de originele JPEG, zichtbaar op desktop/mobiel met HTTP 200 image/jpeg.
 - [x] Salonlogo als tabbladicoon: vierkant icoon met crèmekleurige achtergrond, Lovable-icoon verwijderd, productiebuild gecontroleerd (53 tests).
 - [x] Alle afspraakknoppen naar de Salonized-boekingspagina; WhatsApp als losse contactlink laten staan en 26 knoppen op desktop en mobiel gecontroleerd (50 tests).
 - [x] Prijslijst vanaf 1 februari 2026 verwerkt; 14 prijzen en 6 WhatsApp-afspraakknoppen gecontroleerd op desktop en mobiel (1280, 393 en 320 px); 50 tests geslaagd.

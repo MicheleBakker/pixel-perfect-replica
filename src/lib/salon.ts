@@ -1,5 +1,3 @@
-import michelePhoto from '@/assets/michele-profiel.jpeg.asset.json';
-
 const phone = '06 22863731';
 
 export const salon = {
@@ -9,7 +7,7 @@ export const salon = {
   email: '',
   instagram: 'https://www.instagram.com/perfectskinbymichele/',
   address: 'Claravisserstraat 33',
-  michelePhoto: michelePhoto.url,
+  michelePhoto: '/michele-profiel.jpeg',
   booking: 'https://perfectskinbymichele.salonized.com/widget_bookings/new',
 };
 
