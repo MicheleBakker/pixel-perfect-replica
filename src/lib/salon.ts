@@ -2,11 +2,14 @@ const phone = '06 22863731';
 
 export const salon = {
   name: 'Perfect Skin by Michele',
+  website: 'https://perfectskinbymichele.nl/',
   whatsapp: `31${phone.replace(/\s/g, '').slice(1)}`,
   phone,
   email: '',
   instagram: 'https://www.instagram.com/perfectskinbymichele/',
   address: 'Claravisserstraat 33',
+  city: 'Purmerend',
+  postalCode: '1447 HM',
   michelePhoto: '/michele-profiel.jpeg',
   booking: 'https://perfectskinbymichele.salonized.com/widget_bookings/new',
 };

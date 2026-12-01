@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, rm } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 // Lovable needs its own client/server output for previews. External npm builds
@@ -15,9 +15,24 @@ if (process.env.LOVABLE_SANDBOX === '1' || process.env.DEV_SERVER__PROJECT_PATH)
   }
   const entries = await readdir(source);
   if (entries.some(name => /worker|wrangler/i.test(name))) throw new Error('Unexpected runtime files in static output.');
+  const canonicalTag = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/i)?.[0];
+  const homepage = canonicalTag?.match(/\bhref="([^"]+)"/i)?.[1];
+  if (!homepage) {
+    throw new Error('The prerendered homepage has no canonical link.');
+  }
   await rm(resolve('dist'), { recursive: true, force: true });
   await mkdir(resolve('dist'), { recursive: true });
   await cp(source, resolve('dist'), { recursive: true });
   await rm(resolve('dist/.lovable'), { recursive: true, force: true });
+  const robotsPath = resolve('dist/robots.txt');
+  const robots = await readFile(robotsPath, 'utf8');
+  await writeFile(robotsPath, robots.trimEnd() + '\n\nSitemap: ' + new URL('sitemap.xml', homepage).href + '\n');
+  await writeFile(resolve('dist/sitemap.xml'), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '  <url><loc>' + homepage + '</loc></url>',
+    '</urlset>',
+    '',
+  ].join('\n'));
   console.log('Static website exported to dist. No database or runtime server required.');
 }
