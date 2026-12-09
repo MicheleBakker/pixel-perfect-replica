@@ -37,6 +37,7 @@ describe('Cloudflare Pages static export', () => {
     expect(readFileSync(join(dir, 'dist/michele-profiel.jpeg'))).toEqual(profilePhoto);
     expect(readFileSync(join(dir, 'dist/sitemap.xml'), 'utf8')).toContain('<loc>' + homepage + '</loc>');
     expect(readFileSync(join(dir, 'dist/robots.txt'), 'utf8')).toContain('Sitemap: ' + homepage + 'sitemap.xml');
+    expect(readFileSync(join(dir, 'dist/404.html'), 'utf8')).toContain('<meta name="robots" content="noindex">');
     expect(existsSync(join(dir, 'dist/server'))).toBe(false);
     expect(existsSync(join(dir, 'dist/.lovable'))).toBe(false);
   });

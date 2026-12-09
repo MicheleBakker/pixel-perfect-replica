@@ -11,6 +11,8 @@ export const salon = {
   city: 'Purmerend',
   postalCode: '1447 HM',
   michelePhoto: '/michele-profiel.jpeg',
+  // 1200x630 crop of the hero photo, kept at a stable path for link previews.
+  shareImage: '/perfect-skin-by-michele-deelafbeelding.jpg',
   booking: 'https://perfectskinbymichele.salonized.com/widget_bookings/new',
 };
 

@@ -34,5 +34,20 @@ if (process.env.LOVABLE_SANDBOX === '1' || process.env.DEV_SERVER__PROJECT_PATH)
     '</urlset>',
     '',
   ].join('\n'));
+  // Cloudflare Pages answers unknown addresses with this file and a real 404 status;
+  // without it every mistyped address would show a copy of the homepage.
+  await writeFile(resolve('dist/404.html'), [
+    '<!doctype html>',
+    '<html lang="nl"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta name="robots" content="noindex">',
+    '<title>Pagina niet gevonden | Perfect Skin by Michele</title>',
+    '<link rel="icon" href="/favicon.png" type="image/png">',
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAF7F2;color:#4A3028;font-family:Georgia,serif;text-align:center;padding:24px}a{color:#4A3028}</style>',
+    '</head><body><main><h1>Pagina niet gevonden</h1>',
+    '<p>Deze pagina bestaat niet of is verplaatst.</p>',
+    '<p><a href="/">Naar de homepage van Perfect Skin by Michele</a></p></main></body></html>',
+    '',
+  ].join('\n'));
   console.log('Static website exported to dist. No database or runtime server required.');
 }

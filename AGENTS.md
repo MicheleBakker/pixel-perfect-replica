@@ -38,3 +38,5 @@ use the editor.
 - Share the pure booking URL helper between every appointment control and tests, and the WhatsApp URL helper between contact links and tests; missing configuration must open an honest unavailable notice, never a fake destination.
 - Temporarily hide the fixed appointment control when it intersects prices, contact details or interactive controls; important content must remain readable and clickable while scrolling.
 - Disable Nitro for external static builds and prerender with TanStack's fetch-compatible server entry into `.output/public`, then export only that directory into `dist`; Nitro's listening Node entry cannot satisfy the prerender shim, while sandbox builds must retain Lovable's managed Nitro output.
+- Build structured data in `src/lib/seo.ts` from the salon and treatment modules only, and keep the link-preview image as a fixed-path 1200x630 file in `public/`; search engines must never see details the page does not show, and hashed asset URLs break shared previews.
+- Write `404.html` in the static export; without it Cloudflare Pages serves the homepage with status 200 for every unknown address.
